@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inkdays — Daily Journal &amp; Planner</title>
+<meta name="description" content="A handwritten-style daily to-do notebook and planner. Pick a date, choose your pen and handwriting, and write your days down on ruled paper.">
+<meta name="theme-color" content="#0e1b26">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Indie+Flower&family=Kalam:wght@400;700&family=Patrick+Hand&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Atmospheric background -->
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-art"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-grain"></div>
+  <div class="bg-motes">
+    <i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="bg-vignette"></div>
+</div>
+
+<!-- LOGIN -->
+<main id="login" class="screen">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <img src="assets/inkdays-logo.png" alt="Inkdays — Daily Journal &amp; Planner" class="hero-logo" width="360" height="524" decoding="async">
+    </div>
+
+    <section class="card" aria-labelledby="ttl">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="tod-pill" id="loginTod" aria-live="polite"></div>
+      <h1 class="card-title" id="ttl">Open your notebook<small id="loginSub">write your days down, one date at a time</small></h1>
+
+      <form id="loginForm" autocomplete="off">
+        <label class="lbl" for="uname">Your username</label>
+        <input class="field" id="uname" maxlength="20" placeholder="e.g. riya" spellcheck="false" autocomplete="username">
+        <div class="row">
+          <button class="btn" type="submit">Log in</button>
+          <button class="btn ghost" type="button" id="showNew">+ New user</button>
+        </div>
+        <p class="msg" id="loginMsg" role="alert"></p>
+        <div id="savedWrap" hidden>
+          <span class="lbl" style="margin-top:6px">Notebooks on this device</span>
+          <div class="users" id="savedUsers"></div>
+        </div>
+      </form>
+
+      <form id="newForm" hidden autocomplete="off">
+        <label class="lbl" for="nname">Pick a username</label>
+        <input class="field" id="nname" maxlength="20" placeholder="your name" spellcheck="false">
+        <span class="lbl">Choose your pen colour</span>
+        <div class="swatches" id="swatches" role="group" aria-label="Pen colour options"></div>
+        <div class="row">
+          <button class="btn" type="submit">Start my notebook</button>
+          <button class="btn ghost" type="button" id="backLogin">Back</button>
+        </div>
+        <p class="msg" id="newMsg" role="alert"></p>
+        <p class="hint">No password needed. Your notebook is saved in this browser.</p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<!-- APP -->
+<div id="app" class="screen" hidden>
+  <header class="top">
+    <a class="brand-lockup" href="#top" id="brandHome" aria-label="Inkdays — Go to today">
+      <img src="assets/inkdays-emblem.png" alt="" class="brand-mark" width="38" height="60" decoding="async">
+      <span class="brand-text">
+        <strong class="logo">Inkdays</strong>
+        <small class="brand-sub">Daily Journal &amp; Planner</small>
+      </span>
+    </a>
+    <div class="who">
+      <div class="who-info">
+        <span class="hello" id="hello"></span>
+        <span class="tod-badge" id="todBadge" aria-live="polite"></span>
+      </div>
+      <button class="btn light" id="switch" type="button">Switch user</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <aside class="rail">
+      <section class="panel" aria-label="Calendar">
+        <div class="calhead">
+          <button class="iconbtn" id="prevM" type="button" aria-label="Previous month">&#8249;</button>
+          <h2 id="monthTitle"></h2>
+          <button class="iconbtn" id="nextM" type="button" aria-label="Next month">&#8250;</button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <p class="hint" style="margin:8px 0 0">Dots show tasks. Red means overdue.</p>
+      </section>
+
+      <section class="panel" aria-label="Summary">
+        <h2>At a glance</h2>
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <section class="panel" aria-label="Pen and handwriting">
+        <h2>My pen</h2>
+        <div class="swrow" id="penRow" role="group" aria-label="Pen colours"></div>
+        <div class="fonts" id="fontList" role="group" aria-label="Handwriting styles"></div>
+      </section>
+
+      <section class="panel" aria-label="Coming up">
+        <h2>Coming up</h2>
+        <ul class="up" id="upcoming"></ul>
+      </section>
+
+      <div class="railfoot" aria-label="Backup and shortcuts">
+        <button class="utilbtn" type="button" id="exportBtn" title="Download a backup of all notebooks">Export backup</button>
+        <button class="utilbtn" type="button" id="importBtn" title="Restore notebooks from a JSON backup">Import backup</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden aria-label="Choose backup JSON file">
+        <p class="keys-hint">Shortcuts: <kbd>/</kbd> search &middot; <kbd>n</kbd> new &middot; <kbd>t</kbd> today &middot; <kbd>[</kbd><kbd>]</kbd> day</p>
+      </div>
+    </aside>
+
+    <main class="sheet" id="sheet">
+      <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="tabs" role="tablist" aria-label="Notebook views">
+        <button class="tab" role="tab" id="tabDay" data-view="day" aria-controls="dayView" aria-selected="true">Day page</button>
+        <button class="tab" role="tab" id="tabAll" data-view="all" aria-controls="allView" aria-selected="false">All dates <span class="tab-badge" id="overBadge" hidden></span></button>
+        <span class="sp"></span>
+        <input class="search" id="q" type="search" placeholder="Search tasks ( / )" aria-label="Search tasks" autocomplete="off">
+      </div>
+      <div id="dayView" role="tabpanel" aria-labelledby="tabDay"></div>
+      <div id="allView" role="tabpanel" aria-labelledby="tabAll" hidden></div>
+    </main>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
